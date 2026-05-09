@@ -1,0 +1,236 @@
+<html><head><meta charset="utf-8"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "on-secondary-container": "#b1bb7c",
+                "surface-variant": "#333532",
+                "secondary": "#c3cc8c",
+                "on-tertiary-fixed": "#001a42",
+                "surface-container-low": "#1a1c19",
+                "secondary-fixed": "#dfe8a6",
+                "on-error-container": "#ffdad6",
+                "on-surface": "#e3e3de",
+                "inverse-on-surface": "#2f312e",
+                "on-tertiary-fixed-variant": "#314670",
+                "on-secondary-fixed-variant": "#434b18",
+                "on-primary-fixed-variant": "#6e3900",
+                "on-primary": "#4d2600",
+                "surface-container": "#1e201d",
+                "primary-container": "#ff8c00",
+                "inverse-primary": "#904d00",
+                "primary": "#ffb77d",
+                "on-surface-variant": "#ddc1ae",
+                "surface-bright": "#383a36",
+                "on-background": "#e3e3de",
+                "error": "#ffb4ab",
+                "surface-container-lowest": "#0d0f0c",
+                "secondary-fixed-dim": "#c3cc8c",
+                "on-secondary": "#2d3404",
+                "tertiary-fixed": "#d8e2ff",
+                "on-primary-fixed": "#2f1500",
+                "on-error": "#690005",
+                "primary-fixed": "#ffdcc3",
+                "surface-dim": "#121411",
+                "surface-tint": "#ffb77d",
+                "on-tertiary-container": "#293e67",
+                "tertiary-fixed-dim": "#b2c6f7",
+                "surface": "#121411",
+                "tertiary-container": "#95aada",
+                "background": "#121411",
+                "tertiary": "#b2c6f7",
+                "inverse-surface": "#e3e3de",
+                "outline-variant": "#564334",
+                "primary-fixed-dim": "#ffb77d",
+                "on-primary-container": "#623200",
+                "on-secondary-fixed": "#191e00",
+                "on-tertiary": "#193058",
+                "surface-container-high": "#292a27",
+                "surface-container-highest": "#333532",
+                "error-container": "#93000a"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "margin": "24px",
+                "xs": "4px",
+                "sm": "12px",
+                "base": "8px",
+                "md": "16px",
+                "xl": "32px",
+                "gutter": "16px",
+                "lg": "24px"
+        },
+        "fontFamily": {
+                "body-md": ["Hanken Grotesk"],
+                "label-lg": ["JetBrains Mono"],
+                "label-sm": ["JetBrains Mono"],
+                "body-lg": ["Hanken Grotesk"],
+                "headline-lg": ["Hanken Grotesk"],
+                "headline-md": ["Hanken Grotesk"]
+        },
+        "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                "label-sm": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .hud-blur {
+    backdrop-filter: blur(12px);
+    background-color: rgba(18, 20, 17, 0.6);
+  }
+  .grid-bg {
+    background-image: 
+      linear-gradient(rgba(144, 77, 0, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(144, 77, 0, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+  .ocean-depth {
+    background: radial-gradient(circle at center, #001e4a 0%, #00122e 100%);
+  }
+</style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="dark bg-background text-on-surface overflow-hidden h-screen w-screen font-body-md">
+<!-- Game Canvas Layer -->
+<div class="fixed inset-0 ocean-depth grid-bg z-0 flex flex-col items-center justify-end overflow-hidden">
+<!-- Enemies Representation -->
+<div class="absolute top-24 left-1/4 opacity-80">
+<span class="material-symbols-outlined text-error text-[48px] rotate-180">flight</span>
+</div>
+<div class="absolute top-48 right-1/3 opacity-80">
+<span class="material-symbols-outlined text-error text-[32px] rotate-180">flight</span>
+</div>
+<div class="absolute top-72 left-1/2 opacity-80">
+<span class="material-symbols-outlined text-error text-[40px] rotate-180">flight</span>
+</div>
+<!-- Player Plane -->
+<div class="relative mb-32 z-10 transition-transform duration-75">
+<div class="relative">
+<span class="material-symbols-outlined text-primary text-[64px] drop-shadow-[0_10px_10px_rgba(0,0,0,0.5)]">flight</span>
+<div class="absolute -bottom-2 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary/20 blur-sm rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Shared TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-margin h-16 w-full border-b border-outline-variant/20 bg-surface/90 backdrop-blur-md shadow-sm">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" data-icon="flight_takeoff">flight_takeoff</span>
+<h1 class="font-headline-lg text-headline-lg text-primary uppercase tracking-tighter">Sky Ace 1942</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="text-right">
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Mission High Score</p>
+<p class="font-label-lg text-label-lg text-primary tracking-widest">145,280</p>
+</div>
+<button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-100 p-base rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Mission HUD Overlays -->
+<main class="relative z-20 h-full flex flex-col justify-between pt-24 pb-28 px-margin pointer-events-none">
+<!-- Top HUD Elements -->
+<div class="flex justify-between items-start pointer-events-auto">
+<!-- Status Card -->
+<div class="hud-blur border border-outline-variant/30 rounded-xl p-md min-w-[160px]">
+<div class="flex items-center justify-between mb-sm">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Integrity</span>
+<span class="font-label-sm text-label-sm text-secondary">85%</span>
+</div>
+<div class="w-full bg-secondary-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+<div class="mt-md flex gap-xs">
+<span class="material-symbols-outlined text-primary text-md" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="material-symbols-outlined text-primary text-md" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="material-symbols-outlined text-on-surface-variant/30 text-md" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+</div>
+<!-- Tactical Mini-Map Placeholder -->
+<div class="hud-blur border border-outline-variant/30 rounded-xl w-32 h-32 overflow-hidden relative">
+<img class="w-full h-full object-cover opacity-40 mix-blend-overlay" data-alt="A top-down satellite view of a deep blue ocean with small tropical islands and coral reefs. The image has a technical, digital overlay with a faint tactical grid and green glowing points of interest, styled like a modern military radar display for a high-stakes aerial combat game." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbPffc3R0L51e738z1xtNNFklVVCZyzaxo7Ye-m6LetFi0DHDXbDK_150oYhE3f236sU2Yq5GXnQsmAwaU8EO36xFWprPTDEWHHkCgXhI2nhS4LqN66IngwmTqEfZvyxjEnv8ABli9h6kZKtd0lXwaI-5mVy0Dfp52jVlygnWqjF3_o-zwivVzekl9ucCR-0810G0wioel7javs4Qjsttu1zPGU7G-QHmVOSuxkRztDZtqwS8CDutZ2xwVGL_WlzF88rhQeDRz6hY"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-1 h-1 bg-primary rounded-full shadow-[0_0_8px_rgba(255,183,125,0.8)]"></div>
+</div>
+<div class="absolute top-2 right-2 flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-error rounded-full"></span>
+<span class="font-label-sm text-[8px] text-error">ACTV</span>
+</div>
+</div>
+</div>
+<!-- Center Screen Alerts -->
+<div class="flex flex-col items-center justify-center opacity-0 hover:opacity-100 transition-opacity">
+<div class="border-y border-primary/30 py-md px-xl hud-blur">
+<p class="font-label-lg text-label-lg text-primary tracking-[0.3em] uppercase">Incoming Bogies</p>
+</div>
+</div>
+<!-- Bottom HUD Controls -->
+<div class="flex justify-between items-end pointer-events-auto">
+<!-- Special Weapon Button -->
+<button class="w-20 h-20 rounded-full bg-primary-container text-on-primary-container shadow-[0_0_20px_rgba(255,140,0,0.4)] flex flex-col items-center justify-center active:scale-90 transition-transform border-4 border-on-primary-container/20">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">explosion</span>
+<span class="font-label-sm text-[10px] mt-1 font-bold">BOMB</span>
+</button>
+<!-- Tactical Gauges -->
+<div class="flex gap-md">
+<div class="flex flex-col items-center gap-xs">
+<div class="h-24 w-4 bg-surface-container rounded-full overflow-hidden flex flex-col justify-end border border-outline-variant/20">
+<div class="h-[60%] w-full bg-secondary shadow-[0_0_10px_rgba(195,204,140,0.4)]"></div>
+</div>
+<span class="font-label-sm text-[10px] text-secondary">FUEL</span>
+</div>
+<div class="flex flex-col items-center gap-xs">
+<div class="h-24 w-4 bg-surface-container rounded-full overflow-hidden flex flex-col justify-end border border-outline-variant/20">
+<div class="h-[40%] w-full bg-primary shadow-[0_0_10px_rgba(255,183,125,0.4)]"></div>
+</div>
+<span class="font-label-sm text-[10px] text-primary">AMMO</span>
+</div>
+</div>
+</div>
+</main>
+<!-- Shared BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 flex justify-around items-center h-20 w-full px-base border-t border-outline-variant/20 bg-surface-container/95 backdrop-blur-lg rounded-t-xl shadow-lg">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 active:scale-90 duration-150 transition-all cursor-pointer">
+<span class="material-symbols-outlined" data-icon="target" style="font-variation-settings: 'FILL' 1;">target</span>
+<span class="font-label-sm text-label-sm">Mission</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="handyman">handyman</span>
+<span class="font-label-sm text-label-sm">Hangar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-sm text-label-sm">Scores</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all active:scale-90 duration-150 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</div>
+</nav>
+<!-- Background Ambience Overlay -->
+<div class="fixed inset-0 pointer-events-none bg-gradient-to-t from-surface-container-lowest/40 to-transparent z-10"></div>
+</body></html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="dark" lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SKY_ACE_1942</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
+  <link rel="shortcut icon" href="/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #001232;
+      --surface: #031e47;
+      --primary: #c3cc8c;
+      --secondary: #ffb779;
+      --error: #ffb4ab;
+      --on-surface: #d8e2ff;
+      --muted: #c8c7b8;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--on-surface);
+      font-family: "JetBrains Mono", monospace; -webkit-user-select: none; user-select: none; overflow: hidden; }
+    .mono { font-family: "Space Mono", monospace; }
+    .scanlines {
+      pointer-events: none;
+      position: fixed; inset: 0; z-index: 50; opacity: 0.12;
+      background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,.25) 50%);
+      background-size: 100% 4px;
+    }
+    header.bar {
+      height: 44px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 16px; background: var(--surface); border-bottom: 4px solid #6c3a00;
+    }
+    header.bar h1 { margin: 0; font-size: 14px; letter-spacing: 0.2em; color: var(--primary); }
+    .screen { display: none; flex-direction: column; height: 100%; }
+    .screen.active { display: flex; }
+    #game-canvas-wrap { flex: 1; position: relative; min-height: 0; background: #000d28; }
+    canvas#game { display: block; width: 100%; height: 100%; }
+    .hud-mini { position: absolute; top: 8px; left: 12px; right: 12px; display: flex; justify-content: space-between;
+      pointer-events: none; font-size: 11px; color: var(--muted); text-shadow: 0 0 4px #000; z-index: 2; flex-wrap: wrap; gap: 8px; }
+    .hud-mini strong { color: var(--secondary); font-size: 14px; }
+    main.menu {
+      flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px; gap: 24px;
+    }
+    .panel {
+      border: 4px solid #000; background: #112952; padding: 24px; max-width: 420px; width: 100%;
+      box-shadow: 6px 6px 0 #000;
+    }
+    .title { font-family: "Space Mono", monospace; font-size: clamp(28px, 8vw, 44px);
+      color: var(--secondary); text-align: center; margin: 0 0 8px; font-style: italic; }
+    button {
+      font-family: "Space Mono", monospace; cursor: pointer; border: 2px solid #000;
+      padding: 14px 18px; font-size: 13px; letter-spacing: 0.12em; width: 100%;
+      background: #4b5320; color: #dfe8a6; box-shadow: 4px 4px 0 #000;
+      text-transform: uppercase;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 #000; }
+    button.secondary { background: #112952; color: var(--on-surface); }
+    button.danger { background: #93000a; color: #ffdad6; }
+    .row { display: flex; gap: 12px; margin-top: 12px; }
+    .row button { flex: 1; }
+    input.name {
+      width: 100%; margin-top: 12px; padding: 10px; font-family: inherit;
+      border: 2px solid #47483c; background: #001a42; color: var(--on-surface);
+    }
+    .help { font-size: 11px; color: var(--muted); margin-top: 16px; line-height: 1.6; }
+    .leader-list { list-style: none; padding: 0; margin: 12px 0 0; max-height: 220px; overflow-y: auto; font-size: 12px; }
+    .leader-list li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #1e345d; }
+    .toast { margin-top: 12px; font-size: 12px; color: var(--primary); min-height: 18px; }
+    footer.nav {
+      height: 56px; display: flex; justify-content: space-around; align-items: center;
+      background: #001232; border-top: 4px solid #6c3a00; font-size: 10px; color: var(--muted);
+    }
+    footer.nav span.active { color: var(--secondary); font-weight: bold; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      vertical-align: middle;
+      font-size: 20px;
+    }
+    .rivet {
+      width: 8px; height: 8px; background: #47483c; border-radius: 50%;
+      box-shadow: inset 1px 1px 1px #000; position: absolute;
+    }
+    .panel.hero-plate { position: relative; }
+    #game-canvas-wrap::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0.35;
+      background-image: radial-gradient(#1e345d 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .armor-bar { display: flex; gap: 4px; margin-top: 6px; justify-content: center; flex-wrap: wrap; }
+    .armor-bar i {
+      display: block; width: 14px; height: 22px; border: 2px solid #000;
+      background: var(--primary);
+    }
+    .armor-bar i.dim { opacity: 0.28; background: #4b5320; }
+    #result-big-score.fail {
+      color: var(--error) !important;
+      text-shadow: 0 0 14px #93000a, 0 0 28px #ffb4ab;
+      font-family: "Space Mono", monospace;
+      font-size: clamp(24px, 8vw, 38px) !important;
+      letter-spacing: -0.06em;
+    }
+    #sound-toggle { font-size: 11px; margin-top: 10px; cursor: pointer; color: var(--muted); text-decoration: underline; }
+    .hangar-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 12px; }
+    .hangar-card {
+      border: 2px solid #000; background: #001a42; padding: 12px; box-shadow: 4px 4px 0 #000;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .hangar-card.active { outline: 2px solid var(--secondary); }
+    .hangar-card h3 { margin: 0 0 6px; font-size: 12px; letter-spacing: .08em; color: var(--secondary); }
+    .hangar-card p { margin: 0; font-size: 11px; color: var(--muted); line-height: 1.4; }
+    .hangar-pill { font-size: 10px; padding: 4px 8px; border: 1px solid #000; background: #112952; color: var(--on-surface); }
+    .hangar-actions { display:flex; gap: 10px; margin-top: 12px; }
+    .hangar-actions button { flex: 1; }
+  </style>
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div id="screen-menu" class="screen active">
+    <header class="bar">
+      <h1 class="mono">SKY_ACE_1942</h1>
+      <span class="mono" style="font-size:11px;color:var(--secondary)">PACIFIC OPS</span>
+    </header>
+    <main class="menu">
+      <div class="panel hero-plate">
+        <div class="rivet" style="top:10px;left:10px"></div>
+        <div class="rivet" style="top:10px;right:10px"></div>
+        <div class="rivet" style="bottom:10px;left:10px"></div>
+        <div class="rivet" style="bottom:10px;right:10px"></div>
+        <p class="mono" style="margin:0 0 8px;font-size:11px;color:var(--secondary);letter-spacing:.4em">SYSTEMS ONLINE</p>
+        <h2 class="title">SKY ACE 1942</h2>
+        <p style="text-align:center;margin:0 0 20px;font-size:12px;color:var(--muted)">Campanha em <strong id="quota-display" style="color:var(--primary)">—</strong> etapas — abata a quota de caças; em algumas fases derrote o chefão. Complete todas para vencer.</p>
+        <button type="button" id="btn-start">INICIAR MISSÃO</button>
+        <div class="row">
+          <button type="button" class="secondary" id="btn-leaderboard">RECORDES</button>
+          <button type="button" class="secondary" id="btn-help">CONTROLES</button>
+        </div>
+        <p class="help" id="help-text" hidden>
+          WASD — mover · Espaço — atirar · <strong>X</strong> bomba (área) · <strong>B</strong> MEGA (limpa tela) · <strong>V</strong> aliados (5s) · P — pausa<br />
+          <strong>Escudo:</strong> 3 cargas — cada acerto gasta uma; regenera uma carga a cada ~5,6s.<br />
+          <strong>Arma:</strong> melhora automaticamente com os abates (mais tiros, rajada e AP 20mm).<br />
+          <strong id="help-quota">20</strong> etapas com quotas crescentes; chefões após a quota a cada 4 etapas (4, 8, 12, 16 e 20).<br />
+          Servidor: <span class="mono">POST /api/scores</span>
+        </p>
+        <p id="sound-toggle" role="button" tabindex="0">Som: ligado (clique para mudar após iniciar)</p>
+        <ul class="leader-list" id="leader-menu" hidden></ul>
+        <p class="toast" id="menu-toast"></p>
+      </div>
+    </main>
+    <footer class="nav" id="nav-menu">
+      <span class="active" data-nav="menu">MISSÃO</span>
+      <span data-nav="hangar">HANGAR</span>
+      <span data-nav="scores">SCORES</span>
+      <span data-nav="shop">SHOP</span>
+    </footer>
+  </div>
+
+  <div id="screen-game" class="screen">
+    <header class="bar">
+      <div style="display:flex;align-items:center;gap:8px">
+        <span class="material-symbols-outlined" style="color:var(--primary);font-variation-settings:'FILL'1">flight</span>
+        <h1 class="mono" style="margin:0">SKY_ACE_1942</h1>
+      </div>
+      <div class="mono" style="font-size:11px;text-align:right;line-height:1.4">
+        <span style="color:var(--muted)">RECORDE </span><strong id="hud-hiscore">0</strong><br />
+        <span style="color:var(--muted)">PTS </span><strong id="hud-score">0</strong>
+      </div>
+    </header>
+    <div id="game-canvas-wrap">
+      <div class="hud-mini mono">
+        <span>VIDAS <strong id="hud-lives">3</strong></span>
+        <span>ETAPA <strong id="hud-stage">1/20</strong></span>
+        <span>ALVOS <strong id="hud-kills">0</strong> / <strong id="hud-target">8</strong></span>
+        <span>BOMBA <strong id="hud-bomb">PRONTO</strong></span>
+        <span style="color:#ffc070">MEGA <strong id="hud-super" style="color:#ffe066;font-size:14px">×2</strong></span>
+        <span style="color:#9fe8ff">ALIADOS <strong id="hud-wingmen" style="color:#d8e2ff;font-size:12px">×5</strong></span>
+        <span>ESCUDO <strong id="hud-shield" style="letter-spacing:2px;color:#7ee8ff">●●●</strong></span>
+        <span>ARMA <strong id="hud-weapon" style="color:var(--secondary)">.50 CAL</strong></span>
+        <span id="boss-hud" style="flex-basis:100%;display:none;color:var(--error);font-weight:700">⚠ CHEFE DETECTADO</span>
+        <div class="armor-bar mono" id="hud-armor" style="flex-basis:100%;justify-content:flex-start" aria-hidden="true"></div>
+      </div>
+      <canvas id="game" width="480" height="640" aria-label="Área de combate"></canvas>
+    </div>
+    <footer class="nav mono" style="font-size:9px;flex-wrap:wrap;height:auto;min-height:56px;padding:8px 4px">
+      <span class="active" id="game-area-label">ÁREA 01 — MIDWAY RIDGE</span>
+      <span>P — PAUSA</span>
+      <span>M — som · B — MEGA</span>
+      <span>ESC — abortar</span>
+    </footer>
+  </div>
+
+  <div id="screen-result" class="screen">
+    <header class="bar">
+      <h1 class="mono" id="result-title">RESULTADO</h1>
+      <span class="mono" style="font-size:11px;color:var(--muted)" id="result-sub"></span>
+    </header>
+    <main class="menu">
+      <div class="panel hero-plate">
+        <div class="rivet" style="top:10px;left:10px"></div>
+        <div class="rivet" style="top:10px;right:10px"></div>
+        <div class="rivet" style="bottom:10px;left:10px"></div>
+        <div class="rivet" style="bottom:10px;right:10px"></div>
+        <p class="mono" style="margin:0;font-size:42px;text-align:center;color:var(--secondary)" id="result-big-score">0</p>
+        <p style="text-align:center;margin:8px 0 16px;font-size:12px;color:var(--muted)" id="result-stats"></p>
+        <label class="mono" style="font-size:11px;color:var(--muted)">NOME DO PILOTO</label>
+        <input class="name" id="pilot-name" maxlength="24" placeholder="ACE" autocomplete="nickname" />
+        <button type="button" id="btn-submit-score">ENVIAR PLACAR</button>
+        <div class="row">
+          <button type="button" class="secondary" id="btn-retry">NOVA MISSÃO</button>
+          <button type="button" class="secondary" id="btn-menu">MENU</button>
+        </div>
+        <p class="toast" id="result-toast"></p>
+      </div>
+    </main>
+    <footer class="nav" id="nav-result">
+      <span data-nav="menu">MISSÃO</span>
+      <span data-nav="hangar">HANGAR</span>
+      <span class="active" data-nav="scores">SCORES</span>
+      <span data-nav="shop">SHOP</span>
+    </footer>
+  </div>
+
+  <div id="screen-hangar" class="screen">
+    <header class="bar">
+      <h1 class="mono">HANGAR</h1>
+      <span class="mono" style="font-size:11px;color:var(--muted)">Escolha sua aeronave aliada</span>
+    </header>
+    <main class="menu">
+      <div class="panel hero-plate">
+        <div class="rivet" style="top:10px;left:10px"></div>
+        <div class="rivet" style="top:10px;right:10px"></div>
+        <div class="rivet" style="bottom:10px;left:10px"></div>
+        <div class="rivet" style="bottom:10px;right:10px"></div>
+        <p class="mono" style="margin:0 0 10px;font-size:11px;color:var(--secondary);letter-spacing:.22em">AIRCRAFT SELECT</p>
+        <div class="hangar-grid" id="hangar-list"></div>
+        <div class="hangar-actions">
+          <button type="button" class="secondary" id="btn-hangar-back">VOLTAR</button>
+          <button type="button" id="btn-hangar-apply">EQUIPAR</button>
+        </div>
+        <p class="toast" id="hangar-toast"></p>
+      </div>
+    </main>
+    <footer class="nav"><span>MISSÃO</span><span class="active">HANGAR</span><span>SCORES</span><span>SHOP</span></footer>
+  </div>
+
+  <script src="/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SKY_ACE_1942 - Combat Zone</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #001232; /* surface-dim / Deep Navy Ocean */
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        /* Simulated Scanlines for Arcade Feel */
+        .arcade-overlay {
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#2f3131",
+                        "surface-container-low": "#001a42",
+                        "on-error": "#690005",
+                        "on-secondary": "#4c2700",
+                        "secondary-container": "#fe8f00",
+                        "tertiary-container": "#4d4f4f",
+                        "surface-tint": "#c3cc8c",
+                        "on-background": "#d8e2ff",
+                        "surface-variant": "#1e345d",
+                        "inverse-surface": "#d8e2ff",
+                        "surface-container-lowest": "#000d28",
+                        "surface-container-high": "#112952",
+                        "surface-dim": "#001232",
+                        "tertiary": "#c6c6c7",
+                        "on-primary-container": "#bdc787",
+                        "on-error-container": "#ffdad6",
+                        "error-container": "#93000a",
+                        "primary-fixed": "#dfe8a6",
+                        "on-primary-fixed-variant": "#434b18",
+                        "surface-container-highest": "#1e345d",
+                        "on-primary-fixed": "#191e00",
+                        "error": "#ffb4ab",
+                        "on-surface-variant": "#c8c7b8",
+                        "outline-variant": "#47483c",
+                        "inverse-on-surface": "#192f59",
+                        "on-tertiary-container": "#c0c1c1",
+                        "on-secondary-fixed": "#2e1500",
+                        "on-primary": "#2d3404",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "on-secondary-container": "#623400",
+                        "on-secondary-fixed-variant": "#6c3a00",
+                        "primary-fixed-dim": "#c3cc8c",
+                        "tertiary-fixed": "#e2e2e2",
+                        "primary": "#c3cc8c",
+                        "outline": "#919283",
+                        "secondary": "#ffb779",
+                        "secondary-fixed-dim": "#ffb779",
+                        "on-surface": "#d8e2ff",
+                        "background": "#001232",
+                        "primary-container": "#4b5320",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface": "#001232",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "surface-container": "#031e47",
+                        "surface-bright": "#223862",
+                        "secondary-fixed": "#ffdcc1",
+                        "inverse-primary": "#5a632e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "pixel_unit": "4px",
+                        "hud_safe_area": "40px",
+                        "gutter": "16px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["JetBrains Mono"],
+                        "label-caps": ["Space Mono"],
+                        "counter-lg": ["Space Mono"],
+                        "h1-display": ["Space Mono"],
+                        "h2-hud": ["Space Mono"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "2px", "fontWeight": "700"}],
+                        "counter-lg": ["32px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                        "h1-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-2px", "fontWeight": "700"}],
+                        "h2-hud": ["24px", {"lineHeight": "1.0", "letterSpacing": "1px", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md">
+<!-- Gameplay Canvas / Ocean Background -->
+<div class="fixed inset-0 z-0 overflow-hidden bg-surface-container-lowest">
+<div class="absolute inset-0 opacity-40" data-alt="A top-down view of a dark, deep navy blue ocean surface with subtle pixelated wave patterns. The scene is illuminated by low-key moonlight, creating a moody and tactical military atmosphere. Small, stylized white crests punctuate the dark water to suggest a scrolling motion. The visual style is strictly 8-bit arcade retro, with high-contrast pixels and a limited color palette of blues and greys." style="background-image: radial-gradient(#1e345d 1px, transparent 1px); background-size: 40px 40px;">
+</div>
+<!-- Scrolling Water Texture Overlay -->
+<div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+</div>
+<!-- HUD Overlay -->
+<div class="relative z-20 h-screen w-full flex flex-col pointer-events-none">
+<!-- Top HUD Area -->
+<header class="flex justify-between items-center w-full px-margin h-hud_safe_area max-w-full bg-surface-container dark:bg-surface-container border-b-4 border-on-secondary-fixed-variant pointer-events-auto">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">flight</span>
+<h1 class="font-h2-hud text-h2-hud uppercase tracking-widest text-primary">SKY_ACE_1942</h1>
+</div>
+<div class="flex items-center gap-gutter">
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">High Score</span>
+<span class="font-counter-lg text-counter-lg text-secondary">0084200</span>
+</div>
+<div class="h-10 w-1 border-r-2 border-outline opacity-30"></div>
+<div class="flex flex-col items-end">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Current</span>
+<span class="font-counter-lg text-counter-lg text-primary">0012450</span>
+</div>
+</div>
+</header>
+<!-- Main Combat View -->
+<main class="flex-grow relative px-margin py-gutter overflow-hidden">
+<!-- Enemy Planes (Approaching from Top) -->
+<div class="absolute top-[15%] left-[20%] w-16 h-16 flex flex-col items-center">
+<div class="bg-error w-12 h-8 border-2 border-black relative">
+<div class="absolute -top-1 left-2 right-2 h-1 bg-black"></div>
+</div>
+<div class="bg-error-container w-2 h-4 border-x-2 border-black"></div>
+</div>
+<div class="absolute top-[5%] left-[60%] w-16 h-16 flex flex-col items-center opacity-90 scale-110">
+<div class="bg-error w-12 h-8 border-2 border-black"></div>
+<div class="bg-error-container w-2 h-4 border-x-2 border-black"></div>
+<div class="absolute -top-4 text-error-container material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">warning</div>
+</div>
+<div class="absolute top-[25%] left-[80%] w-16 h-16 flex flex-col items-center">
+<div class="bg-error w-12 h-8 border-2 border-black"></div>
+<div class="bg-error-container w-2 h-4 border-x-2 border-black"></div>
+</div>
+<!-- Bullet Projectiles -->
+<div class="absolute bottom-[30%] left-[50%] w-2 h-6 bg-secondary border border-black shadow-[0_0_10px_#ffb779]"></div>
+<div class="absolute bottom-[45%] left-[51%] w-2 h-6 bg-secondary border border-black shadow-[0_0_10px_#ffb779]"></div>
+<div class="absolute bottom-[60%] left-[49%] w-2 h-6 bg-secondary border border-black shadow-[0_0_10px_#ffb779]"></div>
+<!-- Enemy Projectiles -->
+<div class="absolute top-[40%] left-[62%] w-3 h-3 rounded-full bg-error border border-black"></div>
+<div class="absolute top-[45%] left-[60%] w-3 h-3 rounded-full bg-error border border-black"></div>
+<!-- Explosion Effect -->
+<div class="absolute top-[20%] left-[35%] w-20 h-20 flex items-center justify-center">
+<div class="bg-secondary-container w-12 h-12 border-4 border-secondary rotate-45 animate-pulse"></div>
+<div class="absolute bg-on-secondary w-6 h-6 border-2 border-black rotate-12"></div>
+</div>
+<!-- Player Plane (Center-Bottom) -->
+<div class="absolute bottom-20 left-1/2 -translate-x-1/2 w-24 h-24 pointer-events-auto">
+<!-- Tactical Frame -->
+<div class="absolute -inset-4 border-2 border-primary/20 rounded-lg flex items-center justify-center">
+<div class="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-primary"></div>
+<div class="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-primary"></div>
+<div class="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-primary"></div>
+<div class="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-primary"></div>
+</div>
+<!-- Plane Sprite Representation -->
+<div class="relative w-full h-full flex flex-col items-center">
+<!-- Wings -->
+<div class="absolute top-1/2 -translate-y-1/2 w-24 h-6 bg-primary border-2 border-black shadow-[4px_4px_0_rgba(0,0,0,0.5)]"></div>
+<!-- Fuselage -->
+<div class="w-8 h-full bg-surface-bright border-2 border-black relative z-10">
+<!-- Cockpit -->
+<div class="absolute top-4 left-1 right-1 h-6 bg-on-tertiary-container border border-black"></div>
+<!-- Tail -->
+<div class="absolute -bottom-2 left-1 right-1 h-4 bg-primary border-x-2 border-b-2 border-black"></div>
+</div>
+</div>
+</div>
+<!-- HUD Elements Floating in Gameplay Area -->
+<div class="absolute bottom-margin left-0 flex flex-col gap-2">
+<div class="bg-surface-container-high border-2 border-black p-2 flex items-center gap-4">
+<span class="font-label-caps text-label-caps text-secondary uppercase">Armor</span>
+<div class="flex gap-1">
+<div class="w-4 h-6 bg-primary border border-black"></div>
+<div class="w-4 h-6 bg-primary border border-black"></div>
+<div class="w-4 h-6 bg-primary border border-black"></div>
+<div class="w-4 h-6 bg-primary border border-black"></div>
+<div class="w-4 h-6 bg-primary-container border border-black"></div>
+<div class="w-4 h-6 bg-primary-container border border-black opacity-30"></div>
+</div>
+</div>
+</div>
+<!-- Bomb Button (Interactive) -->
+<div class="absolute bottom-margin right-0 flex items-center gap-gutter pointer-events-auto">
+<button class="group relative flex flex-col items-center justify-center w-24 h-24 bg-error-container border-4 border-black active:translate-y-1 active:translate-x-1 transition-transform">
+<div class="absolute -top-2 -left-2 -right-2 -bottom-2 border-2 border-error opacity-50 group-hover:opacity-100"></div>
+<span class="material-symbols-outlined text-[40px] text-on-error-container" style="font-variation-settings: 'FILL' 1;">bomb</span>
+<span class="font-label-caps text-label-caps text-on-error-container mt-1">BOMB [X]</span>
+</button>
+</div>
+</main>
+<!-- Bottom Status Bar -->
+<footer class="fixed bottom-0 left-0 w-full z-50 flex justify-between items-center h-20 bg-surface-dim border-t-4 border-on-secondary-fixed-variant px-margin pointer-events-auto">
+<!-- Lives Display -->
+<div class="flex items-center gap-4">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Pilot Stock</span>
+<div class="flex gap-2">
+<div class="w-8 h-8 flex items-center justify-center bg-surface-container-high border-2 border-black">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<div class="w-8 h-8 flex items-center justify-center bg-surface-container-high border-2 border-black">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<div class="w-8 h-8 flex items-center justify-center bg-surface-container-high border-2 border-black">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+</div>
+</div>
+<!-- Mission Progress -->
+<div class="flex-grow max-w-md mx-gutter hidden md:flex flex-col gap-1">
+<div class="flex justify-between font-label-caps text-[10px] text-on-surface-variant">
+<span>AREA 01: MIDWAY RIDGE</span>
+<span>75%</span>
+</div>
+<div class="h-2 w-full bg-surface-container-lowest border border-outline/30 overflow-hidden">
+<div class="h-full w-3/4 bg-secondary"></div>
+</div>
+</div>
+<!-- Navigation Links (Contextual) -->
+<div class="flex items-center gap-gutter">
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container border-2 border-on-surface p-pixel_unit active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-label-caps text-label-caps">MISSION</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant p-pixel_unit hover:bg-tertiary-container">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-caps text-label-caps">SHOP</span>
+</div>
+</div>
+</footer>
+</div>
+<!-- Arcade CRT Effect Layer -->
+<div class="arcade-overlay fixed inset-0 z-50 pointer-events-none opacity-20"></div>
+<div class="fixed inset-0 z-50 pointer-events-none bg-gradient-to-br from-white/5 to-transparent"></div>
+</body></html>

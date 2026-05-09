@@ -1,0 +1,250 @@
+<html class="dark"><head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-tertiary": "#2f3131",
+                  "surface-container-low": "#001a42",
+                  "on-error": "#690005",
+                  "on-secondary": "#4c2700",
+                  "secondary-container": "#fe8f00",
+                  "tertiary-container": "#4d4f4f",
+                  "surface-tint": "#c3cc8c",
+                  "on-background": "#d8e2ff",
+                  "surface-variant": "#1e345d",
+                  "inverse-surface": "#d8e2ff",
+                  "surface-container-lowest": "#000d28",
+                  "surface-container-high": "#112952",
+                  "surface-dim": "#001232",
+                  "tertiary": "#c6c6c7",
+                  "on-primary-container": "#bdc787",
+                  "on-error-container": "#ffdad6",
+                  "error-container": "#93000a",
+                  "primary-fixed": "#dfe8a6",
+                  "on-primary-fixed-variant": "#434b18",
+                  "surface-container-highest": "#1e345d",
+                  "on-primary-fixed": "#191e00",
+                  "error": "#ffb4ab",
+                  "on-surface-variant": "#c8c7b8",
+                  "outline-variant": "#47483c",
+                  "inverse-on-surface": "#192f59",
+                  "on-tertiary-container": "#c0c1c1",
+                  "on-secondary-fixed": "#2e1500",
+                  "on-primary": "#2d3404",
+                  "tertiary-fixed-dim": "#c6c6c7",
+                  "on-secondary-container": "#623400",
+                  "on-secondary-fixed-variant": "#6c3a00",
+                  "primary-fixed-dim": "#c3cc8c",
+                  "tertiary-fixed": "#e2e2e2",
+                  "primary": "#c3cc8c",
+                  "outline": "#919283",
+                  "secondary": "#ffb779",
+                  "secondary-fixed-dim": "#ffb779",
+                  "on-surface": "#d8e2ff",
+                  "background": "#001232",
+                  "primary-container": "#4b5320",
+                  "on-tertiary-fixed-variant": "#454747",
+                  "surface": "#001232",
+                  "on-tertiary-fixed": "#1a1c1c",
+                  "surface-container": "#031e47",
+                  "surface-bright": "#223862",
+                  "secondary-fixed": "#ffdcc1",
+                  "inverse-primary": "#5a632e"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "pixel_unit": "4px",
+                  "hud_safe_area": "40px",
+                  "gutter": "16px",
+                  "margin": "32px"
+          },
+          "fontFamily": {
+                  "body-md": ["JetBrains Mono"],
+                  "label-caps": ["Space Mono"],
+                  "counter-lg": ["Space Mono"],
+                  "h1-display": ["Space Mono"],
+                  "h2-hud": ["Space Mono"]
+          },
+          "fontSize": {
+                  "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0px", "fontWeight": "400"}],
+                  "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "2px", "fontWeight": "700"}],
+                  "counter-lg": ["32px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                  "h1-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-2px", "fontWeight": "700"}],
+                  "h2-hud": ["24px", {"lineHeight": "1.0", "letterSpacing": "1px", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .retro-border {
+      box-shadow: 4px 4px 0px 0px #000000;
+    }
+    .retro-inset {
+      box-shadow: inset 2px 2px 0px 0px #000000;
+    }
+    .scanline {
+      background: linear-gradient(to bottom, rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      background-size: 100% 4px, 3px 100%;
+      pointer-events: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-surface min-h-screen flex flex-col overflow-x-hidden selection:bg-secondary selection:text-on-secondary">
+<!-- Top Navigation Shell -->
+<header class="flex justify-between items-center w-full px-margin h-hud_safe_area max-w-full bg-surface-container dark:bg-surface-container border-b-4 border-on-secondary-fixed-variant fixed top-0 z-50">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="flight">flight</span>
+<h1 class="font-h2-hud text-h2-hud uppercase tracking-widest text-primary">SKY_ACE_1942</h1>
+</div>
+<div class="flex items-center gap-gutter">
+<span class="font-h1-display text-h1-display text-secondary italic opacity-20 hidden md:block">V-WING UNIT</span>
+<button class="material-symbols-outlined text-primary hover:bg-primary-container p-2 transition-transform Active:translate-y-1" data-icon="settings">settings</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center px-gutter pt-24 pb-32 relative">
+<!-- Background Texture -->
+<div class="absolute inset-0 z-0 opacity-10 pointer-events-none">
+<img class="w-full h-full object-cover grayscale" data-alt="A vintage top-down aerial view of a World War II ocean battlefield with subtle white waves and distant islands. The style is reminiscent of 1940s aerial reconnaissance photography with high contrast, grainy textures, and a deep navy and slate blue color palette to match an arcade shooter aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm2gUDywkVM2QgD700wF11-EZ6LKQAkYxSjH4CPgl9IwYWjF_2awSvH6X3cZwmniuJT2qxKZdtncn31oiPGYhsZtJqNCOTZn4agskMHuEosXDybyC3Xt6V6ZiIUOW5XTFa6O_RyBWBmg3pTPNSzR9JznScYVPPNigMvwi2nC8FyPmB8jdoChi2LGRF7P579FI22NSz-3YV9d8RN0av7Mi-5uwE7flE9eZEPC4ZCpUS1FuiILbXAERPIY-8jWsNGAMbSELzat0dEkw"/>
+</div>
+<div class="scanline absolute inset-0 z-10 pointer-events-none"></div>
+<!-- Victory HUD Container -->
+<div class="relative z-20 w-full max-w-4xl flex flex-col items-center gap-12">
+<!-- Victory Header -->
+<div class="text-center space-y-4">
+<div class="flex justify-center items-center gap-4">
+<span class="material-symbols-outlined text-secondary text-5xl" data-icon="military_tech">military_tech</span>
+<h2 class="font-h1-display text-h1-display text-secondary tracking-tighter drop-shadow-[4px_4px_0px_#000000]">
+            MISSION ACCOMPLISHED
+          </h2>
+<span class="material-symbols-outlined text-secondary text-5xl" data-icon="military_tech">military_tech</span>
+</div>
+<div class="h-1 bg-secondary w-full max-w-lg mx-auto border-b-2 border-black"></div>
+</div>
+<!-- Stats Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter w-full">
+<!-- Enemies Destroyed -->
+<div class="bg-surface-container-high border-2 border-black p-6 flex flex-col items-center justify-center gap-4 retro-border">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Enemies Destroyed</span>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error" data-icon="target">target</span>
+<span class="font-counter-lg text-counter-lg text-primary">84</span>
+</div>
+<div class="w-full bg-surface-container-lowest h-2 border border-outline-variant">
+<div class="bg-primary h-full w-[84%] shadow-[inset_0_1px_0_white]"></div>
+</div>
+</div>
+<!-- ACE Rank / Medal -->
+<div class="bg-secondary-container border-2 border-on-surface p-8 flex flex-col items-center justify-center gap-2 retro-border transform scale-110 z-10">
+<span class="font-label-caps text-label-caps text-on-secondary-container uppercase mb-2">Final Rank</span>
+<div class="relative">
+<span class="material-symbols-outlined text-[80px] text-on-secondary-container" data-icon="workspace_premium" data-weight="fill" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<div class="absolute -top-2 -right-2">
+<span class="material-symbols-outlined text-white text-2xl animate-pulse" data-icon="star">star</span>
+</div>
+</div>
+<span class="font-h1-display text-h1-display text-on-secondary-container mt-2">ACE</span>
+<div class="flex gap-1 mt-2">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="energy_program">energy_program_saving</span>
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="energy_program">energy_program_saving</span>
+</div>
+</div>
+<!-- Final Score -->
+<div class="bg-surface-container-high border-2 border-black p-6 flex flex-col items-center justify-center gap-4 retro-border">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Mission Score</span>
+<span class="font-counter-lg text-counter-lg text-secondary tracking-widest">12,500</span>
+<div class="flex gap-2">
+<span class="bg-tertiary-container text-on-tertiary-container px-2 py-1 font-label-caps text-[10px]">BONUS: +500</span>
+<span class="bg-primary-container text-on-primary-container px-2 py-1 font-label-caps text-[10px]">SURVIVAL: MAX</span>
+</div>
+</div>
+</div>
+<!-- Detail Briefing Area -->
+<div class="w-full bg-surface-container border-2 border-black p-gutter retro-border relative">
+<div class="absolute top-2 left-2 flex gap-1">
+<div class="w-1.5 h-1.5 bg-outline"></div>
+<div class="w-1.5 h-1.5 bg-outline"></div>
+</div>
+<div class="absolute top-2 right-2 flex gap-1">
+<div class="w-1.5 h-1.5 bg-outline"></div>
+<div class="w-1.5 h-1.5 bg-outline"></div>
+</div>
+<div class="flex flex-col md:flex-row gap-gutter items-center">
+<div class="flex-shrink-0 w-32 h-32 bg-surface-dim border-2 border-outline-variant flex items-center justify-center retro-inset">
+<img class="w-24 h-24 object-contain opacity-50 contrast-150" data-alt="A pixel-art style silhouette of a vintage military aircraft engine and propeller, presented in high-contrast monochromatic grey. The lighting is harsh and direct, emphasizing the mechanical details and rivets, suitable for a technical briefing panel in a retro arcade flight simulator." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf87_q0dlrjNJGlISa8rGye1atWG88Hh7aBpC82sU51rOK0068bQRM0R5Y6736oAW3o7-wMgY79KKJwdcNyY531M_qi30jRPLaO6dsxx2-vvOhFj409bUBtW3dbDTKyVJ4HE4_oIP_LTSMXdB8U5Cgly3Z2WtZrrsHxT0Y1Mh2cLYm2DKw97y7JSqRbdyUnf4pLRF0pYgd4T1LbxkffDSlI5GkNDFlmvneWjZjBGemMWbHjC7hFfmpRT7SpuICgAK96Igm4PEslfY"/>
+</div>
+<div class="flex-grow space-y-2">
+<h3 class="font-label-caps text-label-caps text-primary">DEBRIEFING_LOG_01942</h3>
+<p class="font-body-md text-on-surface-variant text-sm">
+              The operation in the Coral Sea was a success. Enemy airfields have been neutralized. Your performance has been noted by High Command. Prepare for immediate redeployment to Midway sector.
+            </p>
+</div>
+<div class="flex-shrink-0 flex md:flex-col gap-2">
+<div class="p-2 border border-outline flex items-center justify-center bg-surface-container-highest">
+<span class="material-symbols-outlined text-secondary" data-icon="verified_user">verified_user</span>
+</div>
+<div class="p-2 border border-outline flex items-center justify-center bg-surface-container-highest">
+<span class="material-symbols-outlined text-primary" data-icon="emoji_events">emoji_events</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Button -->
+<div class="flex flex-col items-center gap-4 w-full">
+<button class="group relative px-12 py-6 bg-primary border-2 border-black retro-border transition-all active:translate-x-1 active:translate-y-1 active:shadow-none">
+<div class="absolute -top-3 -left-3">
+<span class="material-symbols-outlined text-primary" data-icon="stat_3">stat_3</span>
+</div>
+<span class="font-h2-hud text-h2-hud text-on-primary uppercase tracking-widest">NEXT MISSION</span>
+<div class="absolute -bottom-3 -right-3">
+<span class="material-symbols-outlined text-primary" data-icon="stat_3">stat_3</span>
+</div>
+<!-- Internal Highlight -->
+<div class="absolute top-0 left-0 w-full h-[2px] bg-white opacity-40"></div>
+<div class="absolute top-0 left-0 h-full w-[2px] bg-white opacity-40"></div>
+</button>
+<span class="font-label-caps text-label-caps text-outline animate-pulse">INSERT COIN TO CONTINUE</span>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Shell -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-dim border-t-4 border-on-secondary-fixed-variant bg-surface-container-high dark:bg-surface-container-high">
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container border-2 border-on-surface rounded-none p-pixel_unit scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-label-caps text-label-caps">MISSION</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit hover:bg-tertiary-container" href="#">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-caps text-label-caps">HANGAR</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit hover:bg-tertiary-container" href="#">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-caps text-label-caps">SCORES</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit hover:bg-tertiary-container" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-caps text-label-caps">SHOP</span>
+</a>
+</nav>
+</body></html>

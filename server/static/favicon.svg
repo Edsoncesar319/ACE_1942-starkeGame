@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Sky Ace 1942 Favicon</title>
+  <defs>
+    <clipPath id="clip">
+      <circle cx="32" cy="32" r="30" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="64" height="64" fill="#001232" />
+    <!-- subtle badge rim -->
+    <circle cx="32" cy="32" r="29.5" fill="none" stroke="rgba(255,183,121,0.65)" stroke-width="1" />
+
+    <!-- fighter silhouette (top-down, WWII-ish) -->
+    <g transform="translate(32 34)">
+      <!-- shadow -->
+      <path d="M0-22 C4-20 6-14 6-10 L18-4 L17 2 L6 0 L6 4 L11 12 L8 14 L4 7 L2 22 L-2 22 L-4 7 L-8 14 L-11 12 L-6 4 L-6 0 L-17 2 L-18-4 L-6-10 C-6-14 -4-20 0-22 Z"
+            fill="rgba(0,0,0,0.35)" transform="translate(0 1)"/>
+
+      <!-- wings + fuselage -->
+      <path d="M0-22 C4-20 6-14 6-10 L18-4 L17 2 L6 0 L6 4 L11 12 L8 14 L4 7 L2 22 L-2 22 L-4 7 L-8 14 L-11 12 L-6 4 L-6 0 L-17 2 L-18-4 L-6-10 C-6-14 -4-20 0-22 Z"
+            fill="#c3cc8c" stroke="rgba(0,0,0,0.55)" stroke-width="1" stroke-linejoin="round"/>
+
+      <!-- canopy -->
+      <ellipse cx="0" cy="-8" rx="4" ry="6" fill="rgba(216,226,255,0.9)" stroke="rgba(0,0,0,0.4)" stroke-width="1"/>
+
+      <!-- nose accent -->
+      <circle cx="0" cy="-21" r="3.2" fill="#ffb779" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+
+      <!-- simple roundel/star on left wing -->
+      <g transform="translate(-10 -4)">
+        <circle cx="0" cy="0" r="3.6" fill="#2a3d6a" stroke="rgba(255,255,255,0.35)" stroke-width="0.8"/>
+        <path d="M0-2.6 L0.8-0.7 L2.8-0.7 L1.2 0.4 L1.8 2.4 L0 1.2 L-1.8 2.4 L-1.2 0.4 L-2.8-0.7 L-0.8-0.7 Z"
+              fill="#f4f6fb"/>
+      </g>
+    </g>
+  </g>
+</svg>
+

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+        /* Retro arcade scanline effect */
+        .scanlines {
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+        .arcade-glow-red {
+            text-shadow: 0 0 10px #ffb4ab, 0 0 20px #93000a;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-tertiary": "#2f3131",
+                      "surface-container-low": "#001a42",
+                      "on-error": "#690005",
+                      "on-secondary": "#4c2700",
+                      "secondary-container": "#fe8f00",
+                      "tertiary-container": "#4d4f4f",
+                      "surface-tint": "#c3cc8c",
+                      "on-background": "#d8e2ff",
+                      "surface-variant": "#1e345d",
+                      "inverse-surface": "#d8e2ff",
+                      "surface-container-lowest": "#000d28",
+                      "surface-container-high": "#112952",
+                      "surface-dim": "#001232",
+                      "tertiary": "#c6c6c7",
+                      "on-primary-container": "#bdc787",
+                      "on-error-container": "#ffdad6",
+                      "error-container": "#93000a",
+                      "primary-fixed": "#dfe8a6",
+                      "on-primary-fixed-variant": "#434b18",
+                      "surface-container-highest": "#1e345d",
+                      "on-primary-fixed": "#191e00",
+                      "error": "#ffb4ab",
+                      "on-surface-variant": "#c8c7b8",
+                      "outline-variant": "#47483c",
+                      "inverse-on-surface": "#192f59",
+                      "on-tertiary-container": "#c0c1c1",
+                      "on-secondary-fixed": "#2e1500",
+                      "on-primary": "#2d3404",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "on-secondary-container": "#623400",
+                      "on-secondary-fixed-variant": "#6c3a00",
+                      "primary-fixed-dim": "#c3cc8c",
+                      "tertiary-fixed": "#e2e2e2",
+                      "primary": "#c3cc8c",
+                      "outline": "#919283",
+                      "secondary": "#ffb779",
+                      "secondary-fixed-dim": "#ffb779",
+                      "on-surface": "#d8e2ff",
+                      "background": "#001232",
+                      "primary-container": "#4b5320",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "surface": "#001232",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "surface-container": "#031e47",
+                      "surface-bright": "#223862",
+                      "secondary-fixed": "#ffdcc1",
+                      "inverse-primary": "#5a632e"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "pixel_unit": "4px",
+                      "hud_safe_area": "40px",
+                      "gutter": "16px",
+                      "margin": "32px"
+              },
+              "fontFamily": {
+                      "body-md": ["JetBrains Mono"],
+                      "label-caps": ["Space Mono"],
+                      "counter-lg": ["Space Mono"],
+                      "h1-display": ["Space Mono"],
+                      "h2-hud": ["Space Mono"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "1.5", "letterSpacing": "0px", "fontWeight": "400"}],
+                      "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "2px", "fontWeight": "700"}],
+                      "counter-lg": ["32px", {"lineHeight": "1.0", "fontWeight": "700"}],
+                      "h1-display": ["48px", {"lineHeight": "1.2", "letterSpacing": "-2px", "fontWeight": "700"}],
+                      "h2-hud": ["24px", {"lineHeight": "1.0", "letterSpacing": "1px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen relative overflow-hidden select-none">
+<!-- TopAppBar from JSON -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin h-hud_safe_area bg-surface-container dark:bg-surface-container border-b-4 border-on-secondary-fixed-variant">
+<div class="flex items-center gap-gutter">
+<span class="material-symbols-outlined text-primary" data-icon="flight">flight</span>
+<h1 class="font-h2-hud text-h2-hud uppercase tracking-widest text-primary">SKY_ACE_1942</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="font-h1-display text-h1-display text-secondary dark:text-secondary italic leading-none">STATUS: DOWN</span>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-primary-container p-2 transition-colors" data-icon="settings">settings</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 min-h-screen flex flex-col items-center justify-center p-gutter scanlines">
+<!-- Background Graphic: Damaged Plane Silhouette -->
+<div class="absolute inset-0 z-0 flex items-center justify-center opacity-20 overflow-hidden pointer-events-none">
+<img alt="A damaged silhouette of a 1940s fighter plane" class="w-[120%] h-auto grayscale filter invert brightness-50" data-alt="A detailed silhouette of a damaged World War II era fighter plane plummeting through a thick, dark stormy sky. Smoke trails realistically from one engine while the fuselage shows signs of jagged damage. The scene is rendered in high-contrast deep navy and slate grey tones, echoing a gritty retro arcade aesthetic. Atmospheric lighting from distant lightning flashes illuminates the plane's rugged edges." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1oxnV5vet1TpZPM-pK8yT5P1kY6_tU4Z2utB8OqULxzQHfgxigdIImFJLKwiSQ1yQJYOMVIT6QFkK5PT6C5rDStpdGmAx3Hvnp3K5lDwKbOJShnaX8SHyiY3HOgE9vrlZqYk6zrU9NhVbWa9Gbjqmj0lE_ChVQ5hg4GPkUUJRYfPBWY0ELVzWujQzyrGGy44WNFkNqqUYsyqIj5SCMfAZQB-r9Zi1DMzCshMVbEp4SJ3NZGQziQ-vX-TOCgbYX8YmlmJD2HF96vI"/>
+</div>
+<!-- Failure Message -->
+<div class="z-20 text-center space-y-gutter">
+<h2 class="font-h1-display text-[80px] md:text-[120px] text-error arcade-glow-red uppercase leading-none tracking-tighter">
+                MISSION FAILED
+            </h2>
+<div class="flex flex-col items-center space-y-2">
+<div class="border-t border-b border-outline-variant py-2 px-8 flex flex-col items-center">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-2">OPERATIONS TERMINATED</p>
+<div class="flex items-center gap-4">
+<span class="font-h2-hud text-h2-hud text-on-surface">FINAL SCORE:</span>
+<span class="font-counter-lg text-counter-lg text-secondary">4,200</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Bento Grid Options -->
+<div class="z-20 mt-margin grid grid-cols-1 md:grid-cols-2 gap-gutter w-full max-w-2xl">
+<!-- Retry Button -->
+<button class="group relative bg-primary-container border-2 border-on-surface p-gutter flex flex-col items-start justify-between h-32 active:translate-y-1 active:translate-x-1 transition-transform">
+<div class="absolute inset-0 border-t-2 border-l-2 border-primary opacity-50"></div>
+<div class="flex justify-between w-full items-start">
+<span class="material-symbols-outlined text-primary font-bold" data-icon="replay" data-weight="fill" style="font-variation-settings: 'FILL' 1;">replay</span>
+<span class="font-label-caps text-label-caps text-primary">01</span>
+</div>
+<div class="text-left">
+<span class="font-h2-hud text-h2-hud text-primary-fixed block uppercase">RETRY</span>
+<span class="font-body-md text-body-md text-on-primary-container opacity-70">REDEPLOY TO AO</span>
+</div>
+<div class="absolute bottom-1 right-1 w-2 h-2 bg-on-surface"></div>
+</button>
+<!-- Menu Button -->
+<button class="group relative bg-surface-container-high border-2 border-on-surface p-gutter flex flex-col items-start justify-between h-32 active:translate-y-1 active:translate-x-1 transition-transform">
+<div class="absolute inset-0 border-t-2 border-l-2 border-outline opacity-30"></div>
+<div class="flex justify-between w-full items-start">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="logout">logout</span>
+<span class="font-label-caps text-label-caps text-on-surface-variant">02</span>
+</div>
+<div class="text-left">
+<span class="font-h2-hud text-h2-hud text-on-surface block uppercase">QUIT TO MENU</span>
+<span class="font-body-md text-body-md text-on-surface-variant opacity-70">RETURN TO BASE</span>
+</div>
+<div class="absolute bottom-1 right-1 w-2 h-2 bg-outline"></div>
+</button>
+</div>
+<!-- Detailed Stat Panel -->
+<div class="z-20 mt-gutter w-full max-w-2xl bg-surface-container-low border-2 border-outline-variant p-gutter">
+<div class="flex items-center gap-2 mb-4">
+<span class="w-2 h-2 bg-secondary"></span>
+<p class="font-label-caps text-label-caps text-secondary uppercase">Mission Logs - Flight 1942-A</p>
+</div>
+<div class="grid grid-cols-3 gap-gutter text-center border-t border-outline-variant/30 pt-4">
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">TARGETS</p>
+<p class="font-h2-hud text-h2-hud text-primary">18</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">FLIGHT TIME</p>
+<p class="font-h2-hud text-h2-hud text-primary">04:12</p>
+</div>
+<div>
+<p class="font-label-caps text-label-caps text-on-surface-variant">ACCURACY</p>
+<p class="font-h2-hud text-h2-hud text-primary">74%</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Post-Game Decoration: Ribbons and Rivets -->
+<div class="fixed bottom-margin right-margin z-30 pointer-events-none hidden md:block">
+<div class="border-4 border-error p-4 flex flex-col items-center">
+<span class="material-symbols-outlined text-error text-6xl" data-icon="military_tech">military_tech</span>
+<p class="font-h2-hud text-h2-hud text-error">KIA</p>
+</div>
+</div>
+<!-- Bottom Separation Line -->
+<div class="fixed bottom-20 left-0 w-full h-1 bg-on-secondary-fixed-variant/50"></div>
+<!-- BottomNavBar from JSON (Suppressed contextually but shown here as requested by component hierarchy for top-level app structure) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 bg-surface-dim border-t-2 border-outline bg-surface-container-high dark:bg-surface-container-high border-t-4 border-on-secondary-fixed-variant">
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit">
+<span class="material-symbols-outlined" data-icon="target">target</span>
+<span class="font-label-caps text-label-caps">MISSION</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit">
+<span class="material-symbols-outlined" data-icon="build">build</span>
+<span class="font-label-caps text-label-caps">HANGAR</span>
+</div>
+<!-- Scores active since we are on the game over screen -->
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary-container text-on-secondary-container border-2 border-on-surface rounded-none p-pixel_unit scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="military_tech">military_tech</span>
+<span class="font-label-caps text-label-caps">SCORES</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant p-pixel_unit">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-label-caps text-label-caps">SHOP</span>
+</div>
+</nav>
+</body></html>
